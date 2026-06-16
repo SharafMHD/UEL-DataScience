@@ -1,0 +1,4 @@
+https://chat.openai.com/c/0d34a6d7-44bb-4796-8682-de605e8d6b8a
+
+# Dissolve municipalities to create São Paulo state border
+sp_state_border = sao_paulo_municipalities.dissolve(by='UF')

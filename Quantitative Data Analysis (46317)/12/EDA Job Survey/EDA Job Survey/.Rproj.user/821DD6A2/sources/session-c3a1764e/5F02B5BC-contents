@@ -1,0 +1,69 @@
+
+# the first 1, we need to load data set  
+jobSurveyData <- read.csv2("Job-Survey-data.csv", 
+                           header = TRUE, sep = ",", stringsAsFactors = FALSE)
+# 
+
+# first 2, inspect the data  
+View(jobSurveyData) # see the dataset 
+names(jobSurveyData) # understand the variables 
+str(jobSurveyData) # check the variables data types 
+
+# load the need libraries  
+library(tidyverse)
+library(psych)
+
+jobSurveyData <- as_tibble(jobSurveyData)
+jobSurveyData
+jobSurveyData <- na.omit(jobSurveyData)
+jobSurveyData
+
+# basic summary with a focus on prody and commit variables  
+summary(jobSurveyData)
+round(describe(jobSurveyData))
+
+#  step 3, select the "prody" and "commit" variables form the dataset
+prodyCommitData <- jobSurveyData[, c("prody", "commit")]
+prodyCommitData <- as_tibble(prodyCommitData) # to easily see the data 
+prodyCommitData <- na.omit(prodyCommitData) # remove the NAs from the data 
+
+# step 4, look the variables distributions 
+summary(prodyCommitData)
+describe(prodyCommitData)
+hist(prodyCommitData$prody) 
+hist(prodyCommitData$commit)
+plot(prodyCommitData, aes(x = prody))
+plot(prodyCommitData, aes(x = commit))
+
+# step 5. calculate the strength between prody and commit using Pearson correlation
+correlation_result <- cor.test(prodyCommitData$prody, prodyCommitData$commit, method = "pearson")
+
+# Print the correlation result
+print(correlation_result)
+
+
+# result 
+#Pearson's product-moment correlation
+#t = 1.8117, df = 67, p-value = 0.07452 
+#alternative hypothesis: true correlation is not equal to 0
+#95 percent confidence interval: -0.02168829  0.43075074
+#sample estimates: cor  0.2161017 
+
+# step 6 plot graph 
+ggplot(prodyCommitData, aes(x= prody, y = commit)) +
+  geom_point() +
+  geom_smooth(method = "lm", se = FALSE) +
+  labs(title = "Estimate the strength of the 
+relationship between prody and commit") +
+  theme(plot.title = element_text(hjust = 0.5)) +
+  theme(plot.background = element_rect(fill = "grey"))
+
+ggplot(prodyCommitData, aes(x= prody, y = commit)) +
+  geom_point() +
+  geom_smooth(method = "lm", se = FALSE) +
+  labs(title = "Estimate the strength of the relationship between Prody and Commit") +
+  theme(plot.title = element_text(hjust = 0.5)) +
+  theme(plot.background = element_rect(fill = "grey"))
+
+
+

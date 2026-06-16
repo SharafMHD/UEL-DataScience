@@ -1,0 +1,22 @@
+Camber,96.40,18.90,1
+Lydd,104.30,20.90,1
+New Romney,106.60,24.70,1
+St Mary-in-the-Marsh,106.40,28.00,1
+Dymchurch,110.30,29.70,1
+Burmarsh,110.10,32.00,1
+Newchurch,105.40,31.30,1
+Fairfield,96.70,26.50,1
+Old Romney,103.40,25.20,1
+Ivychurch,102.80,27.60,1
+Snave,101.40,29.90,1
+Brenzett,100.40,27.70,1
+Snargate,99.10,28.60,1
+Brookland,98.90,25.80,1
+Rye,92.20,20.30,2
+Rye harbour,93.80,19.10,2
+Stone-in-Oxney,94.00,27.40,2
+Appledore,95.70,29.40,2
+Kenardington,97.50,32.20,2
+Warehorne,99.00,32.50,2
+Ruckinge,102.50,33.50,2
+Winchelsea,90.50,17.40,2

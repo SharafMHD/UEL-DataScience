@@ -1,0 +1,85 @@
+---
+title: "Data Analysis Report"
+output:
+  pdf_document: default
+  html_document: default
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+
+```
+
+# Data Analysis Report
+
+## **1-Load the dataset from a CSV file**
+
+```{r}
+Survey_data <- read.csv("Job-Survey-data.csv")
+
+```
+
+## 2-Cleaning data
+
+```{r}
+Survey_data <- na.omit(Survey_data)
+
+```
+
+## **3-Summarize data**
+
+```{r}
+Survey_data <- na.omit(Survey_data)
+```
+
+## **4-Visualize data**
+
+```{r}
+library(ggplot2)
+hist(Survey_data$prody, main = "Histogram of prody", xlab = "prody")
+hist(Survey_data$commit, main = "Histogram of commit", xlab = "commit")
+
+```
+
+## **5-Calculate Pearson's correlation coefficient**
+
+```{r}
+correlation <- cor(Survey_data$prody, Survey_data$commit)
+cat("Pearson's correlation coefficient:", correlation, "\n")
+
+```
+
+## **6-Perform a linear regression and calculate R-squared**
+
+```{r}
+model <- lm(commit ~ prody, data = Survey_data)
+r_squared <- summary(model)$r.squared
+cat("R-squared:", r_squared, "\n")
+
+```
+
+## **7-Create a scatterplot with the intercept**
+
+```{r}
+ggplot(Survey_data, aes(x = prody, y = commit)) +
+  geom_point() +
+  geom_smooth(method = "lm", se = FALSE) +
+  xlab("prody") +
+  ylab("commit") +
+  ggtitle("Scatterplot of prody vs. commit")
+
+```
+
+## **8-Fit a linear regression model**
+
+```{r}
+model <- lm(autonom1 ~ age, data = Survey_data)
+
+```
+
+## **9-Obtain a summary of the regression model**
+
+```{r}
+summary(model)
+
+```

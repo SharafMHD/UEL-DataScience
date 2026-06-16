@@ -1,0 +1,55 @@
+# Load the dataset (assuming it's in a CSV file)
+data <- read.csv("Job-Survey-data")
+data <- read.csv("Job-Survey-data")
+cls
+clear
+help()
+pwd
+¬data1 <- read.csv(file.choose(), header=T)
+Survey_data <- read.csv(file.choose(), header=T)
+# display the data
+Survey_data
+View(Survey_data)
+# Calculate Pearson's correlation coefficient between "prody" and "commit"
+correlation <- cor(Survey_data$prody, Survey_data$commit)
+# Perform a linear regression and calculate R-squared
+model <- lm(commit ~ prody, data = Survey_data)
+r_squared <- summary(model)$r.squared
+# Install and load ggplot2 if not already installed
+install.packages("ggplot2")
+library(ggplot2)
+# Create a scatterplot
+ggplot(Survey_data, aes(x = prody, y = commit)) +
+geom_point() +
+xlab("prody") +
+ylab("commit") +
+ggtitle("Scatterplot of prody vs. commit")
+# Fit a linear regression model
+model <- lm(autonom ~ age, data = Survey_data)
+model <- lm(commit ~ prody, data = Survey_data)
+model <- lm(autonom1 ~ prody, data = Survey_data)
+# Obtain a summary of the regression model
+summary(model)
+ggplot(Survey_data, aes(x = autonom1, y = commit)) +
++     geom_point() +
++     xlab("prody") +
++     ylab("commit") +
++     ggtitle("Scatterplot of autonom1 vs. commit")
+ggplot(Survey_data, aes(x = autonom1, y = commit)) +
+geom_point() +
+xlab("prody") +
+ylab("commit") +
+ggtitle("Scatterplot of autonom1 vs. commit")
+# Create a scatterplot with the intercept
+ggplot(Survey_data, aes(x = prody, y = commit)) +
+geom_point() +
+geom_abline(intercept = 0, slope = 1, linetype = "dashed", color = "red") +  # Add the intercept line
+xlab("prody") +
+ylab("commit") +
+ggtitle("Scatterplot of prody vs. commit")
+install.packages("rmarkdown")
+knitr::opts_chunk$set(echo = TRUE)
+summary(cars)
+knitr::opts_chunk$set(echo = TRUE)
+summary(cars)
+plot(pressure)
